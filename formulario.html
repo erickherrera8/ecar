@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registro | E-CAR</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    /* Reset y estilo base */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #1c1c1c;
+      color: #eee;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: url('ford.jpg') no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    header {
+      background-color: #8B0000;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 2em;
+      color: white;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #ffcccb;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .registro-container {
+      background-color: rgba(42, 42, 42, 0.9);
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.8);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+
+    .registro-container h2 {
+      margin-bottom: 30px;
+      color: #ffcccb;
+      font-weight: bold;
+      font-size: 2rem;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 8px;
+      color: #ffcccb;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 25px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      background-color: #8B0000;
+      color: white;
+      font-weight: bold;
+      padding: 14px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #a30000;
+    }
+
+    #respuesta {
+      margin-top: 20px;
+      color: #ff6666;
+      font-weight: 600;
+      min-height: 24px;
+    }
+
+    .icon {
+      color: #ffcccb;
+      margin-right: 8px;
+    }
+
+    footer {
+      background-color: #111;
+      color: #bbb;
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 4px solid #8B0000;
+      font-size: 0.9em;
+    }
+
+    .redes a {
+      color: #bbb;
+      margin: 0 10px;
+      font-size: 1.5em;
+      transition: color 0.3s;
+      text-decoration: none;
+    }
+
+    .redes a:hover {
+      color: #ffcccb;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">E-CAR</div>
+    <nav>
+      <ul>
+        <li><a href="index.php">Inicio</a></li>
+        <li><a href="usuario.php">Comprar</a></li>
+        <li><a href="publicar_autoo.php">Vender</a></li>
+        <li><a href="login.html">Iniciar Sesión</a></li>
+        <li><a href="formulario.html">Registrarse</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="registro-container">
+      <h2>Formulario de Registro</h2>
+      <form id="registroForm">
+        <label for="cedula"><i class="fas fa-id-card icon"></i>Cédula:</label>
+        <input type="text" name="cedula" id="cedula" required autocomplete="off" maxlength="10" />
+
+        <label for="nombre"><i class="fas fa-user icon"></i>Nombre:</label>
+        <input type="text" name="nombre" id="nombre" required autocomplete="off" />
+
+        <label for="correo"><i class="fas fa-envelope icon"></i>Correo:</label>
+        <input type="email" name="correo" id="correo" required autocomplete="off" />
+
+        <label for="clave"><i class="fas fa-lock icon"></i>Clave:</label>
+        <input type="password" name="clave" id="clave" required autocomplete="off" />
+
+        <label for="telefono"><i class="fas fa-phone icon"></i>Teléfono:</label>
+        <input type="text" name="telefono" id="telefono" autocomplete="off" />
+
+        <input type="hidden" name="rol" value="usuario" />
+
+
+        <button type="submit">Registrar</button>
+      </form>
+
+      <div id="respuesta"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 E-CAR. Todos los derechos reservados.</p>
+    <div class="redes">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    $('#registroForm').submit(function(e) {
+      e.preventDefault();
+
+      // Validar cédula: exactamente 10 dígitos numéricos
+      const cedula = $('#cedula').val().trim();
+      if (!/^\d{10}$/.test(cedula)) {
+        $('#respuesta').text('La cédula debe contener exactamente 10 números.');
+        return;
+      }
+
+      // Validar teléfono: vacío o solo números
+      const telefono = $('#telefono').val().trim();
+      if (telefono !== '' && !/^\d+$/.test(telefono)) {
+        $('#respuesta').text('El teléfono debe contener solo números.');
+        return;
+      }
+
+      $('#respuesta').text(''); // limpiar mensaje
+
+      $.ajax({
+        url: 'registrar.php',
+        method: 'POST',
+        data: $(this).serialize(),
+        success: function(respuesta) {
+          if (respuesta.trim() === "Usuario registrado correctamente.") {
+            window.location.href = 'login.html';
+          } else {
+            $('#respuesta').html(respuesta);
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
